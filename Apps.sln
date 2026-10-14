@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.36422.26
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator", "Apps\Calculator.csproj", "{6AA93631-4026-4DB6-B865-CAD355E89808}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notepad", "Notepad\Notepad.csproj", "{020A4D30-DC18-4789-BECE-B2601F876E55}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Paint", "Paint\Paint.csproj", "{446B3D97-7C72-41E7-99B7-EB80013DF165}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6AA93631-4026-4DB6-B865-CAD355E89808}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6AA93631-4026-4DB6-B865-CAD355E89808}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6AA93631-4026-4DB6-B865-CAD355E89808}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6AA93631-4026-4DB6-B865-CAD355E89808}.Release|Any CPU.Build.0 = Release|Any CPU
+		{020A4D30-DC18-4789-BECE-B2601F876E55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{020A4D30-DC18-4789-BECE-B2601F876E55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{020A4D30-DC18-4789-BECE-B2601F876E55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{020A4D30-DC18-4789-BECE-B2601F876E55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{446B3D97-7C72-41E7-99B7-EB80013DF165}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{446B3D97-7C72-41E7-99B7-EB80013DF165}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{446B3D97-7C72-41E7-99B7-EB80013DF165}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{446B3D97-7C72-41E7-99B7-EB80013DF165}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4EC87C24-C10D-41E5-82BD-170F783DDB55}
+	EndGlobalSection
+EndGlobal
