@@ -2,19 +2,25 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Serialization;
 
 namespace Apps
 {
     public partial class Form1 : Form
     {
-        double resultvalue = 0;
-        string operationPerfomed = "";
-        bool isOperationPerfomed = false;
+        List<object> info = new List<object>();
+        List<double> temp = new List<double>();
+        double? firstValue = null;
+        double currentvalue = 0;
+        string currentOperator = "";
+ 
 
         public Form1()
         {
@@ -23,11 +29,7 @@ namespace Apps
 
 
         private void digitclick(object sender, MouseEventArgs e)
-        {
-            if ((input.Text == "0") || (isOperationPerfomed))
-                input.Clear();
-
-            isOperationPerfomed = false;
+       {
             var button = (Button)sender;
             
             if (button.Text == ",")
@@ -39,42 +41,92 @@ namespace Apps
             {
                 input.Text = input.Text + button.Text;
             }
+
         }
 
         private void operatorclick(object sender, MouseEventArgs e)
         {
             Button button = (Button)sender;
-            operationPerfomed = button.Text;
-            resultvalue = double.Parse(input.Text);
-            isOperationPerfomed = true;
+            if (double.TryParse(input.Text, out double parsedValue) || firstValue != null)
+            {
+                info.Add(parsedValue);
+            }
+            if (firstValue == null)
+            {
+                firstValue = parsedValue;
+            }
+
+            currentOperator = button.Text;
+
+            info.Add(currentOperator);
+
+            currentOperator = "";
+
+            input.Clear();
         }
 
         private void clearclick(object sender, EventArgs e)
         {
-            input.Text = "0";
-            resultvalue = 0;
+            input.Clear();
+            temp.Clear();
+            firstValue = null;
+            info.Clear();
+            currentvalue = 0;
+            currentOperator = "";
         }
 
         private void equal(object sender, MouseEventArgs e)
         {
-            if (operationPerfomed == "+")
+  
+            if (double.TryParse(input.Text, out double parsedValue))
             {
-                input.Text = (resultvalue + double.Parse(input.Text)).ToString();
-            }
-            else if (operationPerfomed == "-")
-            {
-                input.Text = (resultvalue - double.Parse(input.Text)).ToString();
-            }
-            else if (operationPerfomed == "*")
-            {
-                input.Text = (resultvalue * double.Parse(input.Text)).ToString();
-            }
-            else if (operationPerfomed == "/")
-            {
-                input.Text = (resultvalue / double.Parse(input.Text)).ToString();
+                info.Add(parsedValue);
             }
 
-            isOperationPerfomed = true;
+            string operatorname = "+";
+
+            currentvalue = 0; 
+          
+            foreach (object unknown in info)
+            {
+                Type unknownType = unknown.GetType();
+
+                if (unknownType == typeof(double))
+                {
+                    double number = Convert.ToDouble(unknown);
+
+                  
+                    if (operatorname == "+")
+                    {
+                        currentvalue += number;
+                    }
+                    else if (operatorname == "-")
+                    {
+                        currentvalue -= number;
+                    }
+                    else if (operatorname == "*")
+                    {
+                        currentvalue *= number;
+                    }
+                    else if (operatorname == "/")
+                    {
+                        currentvalue /= number;
+                    }
+
+                }
+
+                if (unknownType == typeof(string))
+                {
+                    
+                    operatorname = unknown.ToString();
+                }
+            }
+
+           
+            input.Text = currentvalue.ToString();
+            info.Clear();
+            temp.Clear();
+            firstValue = null;
         }
     }
 }
