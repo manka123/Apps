@@ -57,23 +57,23 @@ namespace Apps
 
         private void equal(object sender, MouseEventArgs e)
         {
-            switch (operationPerfomed)
+            if (operationPerfomed == "+")
             {
-                case "+":
-                    input.Text = (resultvalue + double.Parse(input.Text)).ToString();
-                    break;
-                case "-":
-                    input.Text = (resultvalue - double.Parse(input.Text)).ToString();
-                    break;
-                case "*":
-                    input.Text = (resultvalue * double.Parse(input.Text)).ToString();
-                    break;
-                case "/":
-                    input.Text = (resultvalue / double.Parse(input.Text)).ToString();
-                    break;
-                default:
-                    break;
+                input.Text = (resultvalue + double.Parse(input.Text)).ToString();
             }
+            else if (operationPerfomed == "-")
+            {
+                input.Text = (resultvalue - double.Parse(input.Text)).ToString();
+            }
+            else if (operationPerfomed == "*")
+            {
+                input.Text = (resultvalue * double.Parse(input.Text)).ToString();
+            }
+            else if (operationPerfomed == "/")
+            {
+                input.Text = (resultvalue / double.Parse(input.Text)).ToString();
+            }
+
             isOperationPerfomed = true;
         }
     }
