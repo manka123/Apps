@@ -29,7 +29,6 @@ namespace Paint
         private void tool_CheckedChanged(object sender, EventArgs e)
         {
             RadioButton button = (RadioButton)sender;
-            if (!button.Checked) return;
             if (radioButton1.Checked) thickness = 2;
             if (radioButton2.Checked) thickness = 5;
             if (radioButton3.Checked) thickness = 10;
@@ -38,7 +37,6 @@ namespace Paint
 
         private void pictureBox1_MouseDown(object sender, MouseEventArgs e)
         {
-            if (e.Button != MouseButtons.Left) return;
             drawing = true;
             point = e.Location;
             DrawBrush(e.Location);
@@ -75,7 +73,6 @@ namespace Paint
 
         private void pictureBox1_MouseUp(object sender, MouseEventArgs e)
         {
-            if (!drawing || e.Button != MouseButtons.Left) return;
             drawing = false;
             DrawBrush(e.Location);
 
@@ -108,7 +105,10 @@ namespace Paint
 
         private void pictureBox1_MouseCaptureChanged(object sender, EventArgs e)
         {
-            if (!pictureBox1.Capture) drawing = false;
+            if (pictureBox1.Capture == false)
+            {
+                drawing = false;
+            }
         }
 
         private void palette_Click(object sender, EventArgs e)
@@ -121,7 +121,9 @@ namespace Paint
         {
             colorDialog1.Color = color;
             if (colorDialog1.ShowDialog() == DialogResult.OK)
+            {
                 color = colorDialog1.Color;
+            }
         }
 
         private void clear_Click(object sender, EventArgs e)
