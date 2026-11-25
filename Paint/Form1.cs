@@ -79,7 +79,6 @@ namespace Paint
             drawing = false;
             DrawBrush(e.Location);
 
-            // Находим левый верхний угол и размер фигуры.
             int x = Math.Min(point.X, e.X);
             int y = Math.Min(point.Y, e.Y);
             int width = Math.Abs(e.X - point.X);
