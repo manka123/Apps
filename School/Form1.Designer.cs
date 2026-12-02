@@ -40,27 +40,33 @@
             ForButton = new Button();
             EndButton = new Button();
             StartButton = new Button();
-            dateTimePicker1 = new DateTimePicker();
-            comboBox1 = new ComboBox();
-            panel1 = new Panel();
+            BirthDateBox = new DateTimePicker();
+            CountryBox = new ComboBox();
+            Navigation = new Panel();
+            StatusBox = new RichTextBox();
+            SaveButton = new Button();
             NewButton = new Button();
             DeleteButton = new Button();
-            SaveButton = new Button();
             dataGridView1 = new DataGridView();
             FemaleBox = new CheckBox();
             label1 = new Label();
             label2 = new Label();
-            pictureBox1 = new PictureBox();
+            Photo = new PictureBox();
             label3 = new Label();
-            richTextBox1 = new RichTextBox();
-            panel1.SuspendLayout();
+            openFileDialog1 = new OpenFileDialog();
+            menuStrip1 = new MenuStrip();
+            menuToolStripMenuItem = new ToolStripMenuItem();
+            openToolStripMenuItem = new ToolStripMenuItem();
+            saveFileDialog1 = new SaveFileDialog();
+            Navigation.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)Photo).BeginInit();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // NameTextBox
             // 
-            NameTextBox.Location = new Point(74, 38);
+            NameTextBox.Location = new Point(71, 72);
             NameTextBox.Name = "NameTextBox";
             NameTextBox.Size = new Size(134, 23);
             NameTextBox.TabIndex = 0;
@@ -68,7 +74,7 @@
             // 
             // IdTextBox
             // 
-            IdTextBox.Location = new Point(74, 4);
+            IdTextBox.Location = new Point(71, 38);
             IdTextBox.Name = "IdTextBox";
             IdTextBox.Size = new Size(134, 23);
             IdTextBox.TabIndex = 1;
@@ -76,7 +82,7 @@
             // IdLabel
             // 
             IdLabel.AutoSize = true;
-            IdLabel.Location = new Point(12, 9);
+            IdLabel.Location = new Point(9, 43);
             IdLabel.Name = "IdLabel";
             IdLabel.Size = new Size(17, 15);
             IdLabel.TabIndex = 2;
@@ -85,7 +91,7 @@
             // NameLabel
             // 
             NameLabel.AutoSize = true;
-            NameLabel.Location = new Point(12, 41);
+            NameLabel.Location = new Point(9, 75);
             NameLabel.Name = "NameLabel";
             NameLabel.Size = new Size(39, 15);
             NameLabel.TabIndex = 3;
@@ -94,7 +100,7 @@
             // MaleBox
             // 
             MaleBox.AutoSize = true;
-            MaleBox.Location = new Point(98, 76);
+            MaleBox.Location = new Point(95, 110);
             MaleBox.Name = "MaleBox";
             MaleBox.Size = new Size(15, 14);
             MaleBox.TabIndex = 4;
@@ -103,7 +109,7 @@
             // GenderLabel
             // 
             GenderLabel.AutoSize = true;
-            GenderLabel.Location = new Point(12, 76);
+            GenderLabel.Location = new Point(9, 110);
             GenderLabel.Name = "GenderLabel";
             GenderLabel.Size = new Size(45, 15);
             GenderLabel.TabIndex = 5;
@@ -112,7 +118,7 @@
             // BirthDateLabel
             // 
             BirthDateLabel.AutoSize = true;
-            BirthDateLabel.Location = new Point(12, 108);
+            BirthDateLabel.Location = new Point(9, 142);
             BirthDateLabel.Name = "BirthDateLabel";
             BirthDateLabel.Size = new Size(56, 15);
             BirthDateLabel.TabIndex = 7;
@@ -121,7 +127,7 @@
             // CountryLabel
             // 
             CountryLabel.AutoSize = true;
-            CountryLabel.Location = new Point(12, 143);
+            CountryLabel.Location = new Point(9, 177);
             CountryLabel.Name = "CountryLabel";
             CountryLabel.Size = new Size(50, 15);
             CountryLabel.TabIndex = 9;
@@ -129,9 +135,9 @@
             // 
             // BackButton
             // 
-            BackButton.Location = new Point(72, 10);
+            BackButton.Location = new Point(14, 12);
             BackButton.Name = "BackButton";
-            BackButton.Size = new Size(42, 36);
+            BackButton.Size = new Size(42, 39);
             BackButton.TabIndex = 12;
             BackButton.Text = "B";
             BackButton.UseVisualStyleBackColor = true;
@@ -140,14 +146,14 @@
             // 
             ForButton.Location = new Point(270, 11);
             ForButton.Name = "ForButton";
-            ForButton.Size = new Size(42, 38);
+            ForButton.Size = new Size(42, 39);
             ForButton.TabIndex = 13;
             ForButton.Text = "F";
             ForButton.UseVisualStyleBackColor = true;
             // 
             // EndButton
             // 
-            EndButton.Location = new Point(318, 10);
+            EndButton.Location = new Point(318, 11);
             EndButton.Name = "EndButton";
             EndButton.Size = new Size(42, 39);
             EndButton.TabIndex = 14;
@@ -156,43 +162,60 @@
             // 
             // StartButton
             // 
-            StartButton.Location = new Point(14, 10);
+            StartButton.Location = new Point(72, 11);
             StartButton.Name = "StartButton";
-            StartButton.Size = new Size(42, 36);
+            StartButton.Size = new Size(42, 39);
             StartButton.TabIndex = 15;
             StartButton.Text = "S";
             StartButton.UseVisualStyleBackColor = true;
             // 
-            // dateTimePicker1
+            // BirthDateBox
             // 
-            dateTimePicker1.Location = new Point(74, 102);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(134, 23);
-            dateTimePicker1.TabIndex = 16;
+            BirthDateBox.Location = new Point(71, 136);
+            BirthDateBox.Name = "BirthDateBox";
+            BirthDateBox.Size = new Size(134, 23);
+            BirthDateBox.TabIndex = 16;
             // 
-            // comboBox1
+            // CountryBox
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(74, 140);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(134, 23);
-            comboBox1.TabIndex = 17;
+            CountryBox.FormattingEnabled = true;
+            CountryBox.Location = new Point(71, 174);
+            CountryBox.Name = "CountryBox";
+            CountryBox.Size = new Size(134, 23);
+            CountryBox.TabIndex = 17;
             // 
-            // panel1
+            // Navigation
             // 
-            panel1.Controls.Add(richTextBox1);
-            panel1.Controls.Add(StartButton);
-            panel1.Controls.Add(BackButton);
-            panel1.Controls.Add(EndButton);
-            panel1.Controls.Add(ForButton);
-            panel1.Controls.Add(SaveButton);
-            panel1.Controls.Add(NewButton);
-            panel1.Controls.Add(DeleteButton);
-            panel1.Location = new Point(12, 179);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(375, 117);
-            panel1.TabIndex = 18;
-            panel1.Paint += panel1_Paint;
+            Navigation.Controls.Add(StatusBox);
+            Navigation.Controls.Add(StartButton);
+            Navigation.Controls.Add(BackButton);
+            Navigation.Controls.Add(EndButton);
+            Navigation.Controls.Add(ForButton);
+            Navigation.Controls.Add(SaveButton);
+            Navigation.Controls.Add(NewButton);
+            Navigation.Controls.Add(DeleteButton);
+            Navigation.Location = new Point(9, 213);
+            Navigation.Name = "Navigation";
+            Navigation.Size = new Size(375, 117);
+            Navigation.TabIndex = 18;
+            Navigation.Paint += panel1_Paint;
+            // 
+            // StatusBox
+            // 
+            StatusBox.Location = new Point(135, 12);
+            StatusBox.Name = "StatusBox";
+            StatusBox.Size = new Size(124, 35);
+            StatusBox.TabIndex = 17;
+            StatusBox.Text = "";
+            // 
+            // SaveButton
+            // 
+            SaveButton.Location = new Point(270, 67);
+            SaveButton.Name = "SaveButton";
+            SaveButton.Size = new Size(90, 40);
+            SaveButton.TabIndex = 21;
+            SaveButton.Text = "Save";
+            SaveButton.UseVisualStyleBackColor = true;
             // 
             // NewButton
             // 
@@ -212,27 +235,18 @@
             DeleteButton.Text = "Delete";
             DeleteButton.UseVisualStyleBackColor = true;
             // 
-            // SaveButton
-            // 
-            SaveButton.Location = new Point(270, 67);
-            SaveButton.Name = "SaveButton";
-            SaveButton.Size = new Size(90, 40);
-            SaveButton.TabIndex = 21;
-            SaveButton.Text = "Save";
-            SaveButton.UseVisualStyleBackColor = true;
-            // 
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(404, 4);
+            dataGridView1.Location = new Point(390, 27);
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(215, 292);
+            dataGridView1.Size = new Size(226, 303);
             dataGridView1.TabIndex = 22;
             // 
             // FemaleBox
             // 
             FemaleBox.AutoSize = true;
-            FemaleBox.Location = new Point(155, 75);
+            FemaleBox.Location = new Point(152, 109);
             FemaleBox.Name = "FemaleBox";
             FemaleBox.Size = new Size(15, 14);
             FemaleBox.TabIndex = 23;
@@ -241,7 +255,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(74, 75);
+            label1.Location = new Point(71, 109);
             label1.Name = "label1";
             label1.Size = new Size(18, 15);
             label1.TabIndex = 24;
@@ -250,51 +264,71 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(176, 75);
+            label2.Location = new Point(173, 109);
             label2.Name = "label2";
             label2.Size = new Size(13, 15);
             label2.TabIndex = 25;
             label2.Text = "F";
             // 
-            // pictureBox1
+            // Photo
             // 
-            pictureBox1.Location = new Point(232, 25);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(155, 138);
-            pictureBox1.TabIndex = 26;
-            pictureBox1.TabStop = false;
+            Photo.Location = new Point(223, 57);
+            Photo.Name = "Photo";
+            Photo.Size = new Size(155, 143);
+            Photo.TabIndex = 26;
+            Photo.TabStop = false;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(232, 7);
+            label3.Location = new Point(223, 38);
             label3.Name = "label3";
             label3.Size = new Size(39, 15);
             label3.TabIndex = 27;
             label3.Text = "Photo";
             // 
-            // richTextBox1
+            // openFileDialog1
             // 
-            richTextBox1.Location = new Point(135, 10);
-            richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(124, 39);
-            richTextBox1.TabIndex = 17;
-            richTextBox1.Text = "";
+            openFileDialog1.FileName = "openFileDialog1";
+            openFileDialog1.FileOk += openFileDialog1_FileOk;
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { menuToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(622, 24);
+            menuStrip1.TabIndex = 28;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // menuToolStripMenuItem
+            // 
+            menuToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { openToolStripMenuItem });
+            menuToolStripMenuItem.Name = "menuToolStripMenuItem";
+            menuToolStripMenuItem.Size = new Size(50, 20);
+            menuToolStripMenuItem.Text = "Menu";
+            // 
+            // openToolStripMenuItem
+            // 
+            openToolStripMenuItem.Name = "openToolStripMenuItem";
+            openToolStripMenuItem.Size = new Size(103, 22);
+            openToolStripMenuItem.Text = "Open";
+            openToolStripMenuItem.Click += openToolStripMenuItem_Click;
             // 
             // School
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(621, 304);
+            ClientSize = new Size(622, 341);
             Controls.Add(label3);
-            Controls.Add(pictureBox1);
+            Controls.Add(Photo);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(FemaleBox);
             Controls.Add(dataGridView1);
-            Controls.Add(panel1);
-            Controls.Add(comboBox1);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(Navigation);
+            Controls.Add(CountryBox);
+            Controls.Add(BirthDateBox);
             Controls.Add(CountryLabel);
             Controls.Add(BirthDateLabel);
             Controls.Add(GenderLabel);
@@ -303,12 +337,16 @@
             Controls.Add(IdLabel);
             Controls.Add(IdTextBox);
             Controls.Add(NameTextBox);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
             Name = "School";
             Text = "School";
             Load += Form1_Load;
-            panel1.ResumeLayout(false);
+            Navigation.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)Photo).EndInit();
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -328,9 +366,9 @@
         private Button ForButton;
         private Button EndButton;
         private Button StartButton;
-        private DateTimePicker dateTimePicker1;
-        private ComboBox comboBox1;
-        private Panel panel1;
+        private DateTimePicker BirthDateBox;
+        private ComboBox CountryBox;
+        private Panel Navigation;
         private Button NewButton;
         private Button DeleteButton;
         private Button SaveButton;
@@ -338,8 +376,13 @@
         private CheckBox FemaleBox;
         private Label label1;
         private Label label2;
-        private RichTextBox richTextBox1;
-        private PictureBox pictureBox1;
+        private RichTextBox StatusBox;
+        private PictureBox Photo;
         private Label label3;
+        private OpenFileDialog openFileDialog1;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem menuToolStripMenuItem;
+        private ToolStripMenuItem openToolStripMenuItem;
+        private SaveFileDialog saveFileDialog1;
     }
 }
